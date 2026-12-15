@@ -30,11 +30,11 @@ function navLinks(view: StorefrontView): [string, string][] {
 
 const MENU: MobileMenuStyle = {
   button:
-    "flex h-11 w-11 items-center justify-center rounded-full text-onyx-fg transition-colors hover:bg-onyx-ink/[0.06]",
+    "flex h-11 w-11 items-center justify-center rounded-[3px] text-onyx-fg transition-colors hover:bg-onyx-ink/[0.06]",
   panel: "border-b border-onyx-ink/[0.08] bg-onyx-bg px-5 pb-6 pt-2 shadow-[var(--o-shadow)]",
   link: "flex h-12 w-full items-center border-b border-onyx-ink/[0.06] text-[16px] text-onyx-soft",
   signIn:
-    "mt-5 flex h-12 w-full items-center justify-center rounded-full border border-onyx-ink/10 text-[15px] font-medium",
+    "mt-5 flex h-12 w-full items-center justify-center rounded-[3px] border border-onyx-ink/15 text-[15px] font-semibold",
 };
 
 export function Nav({ view }: { view: StorefrontView }) {
@@ -80,13 +80,13 @@ export function Nav({ view }: { view: StorefrontView }) {
         <div className="shrink-0 flex items-center gap-2">
           <SfLink
             href={host.loginHref()}
-            className="hidden h-9 items-center rounded-full px-3.5 text-[14px] text-onyx-soft transition-colors hover:text-onyx-fg @sm:inline-flex"
+            className="hidden h-9 items-center rounded-[3px] px-3.5 text-[14px] font-semibold text-onyx-primary transition-colors hover:bg-onyx-ink/[0.04] @sm:inline-flex"
           >
             Sign in
           </SfLink>
           <SfLink
             href={host.registerHref()}
-            className="whitespace-nowrap inline-flex h-11 items-center gap-1.5 rounded-full bg-onyx-primary px-3 @sm:px-4 @md:h-9 text-[14px] font-medium text-onyx-onprimary transition-colors hover:bg-onyx-primaryhover"
+            className="whitespace-nowrap inline-flex h-11 items-center gap-1.5 rounded-[3px] bg-onyx-primary px-3 @sm:px-4 @md:h-9 text-[14px] font-semibold text-onyx-onprimary transition-colors hover:bg-onyx-primaryhover"
           >
             Get started
           </SfLink>
@@ -156,11 +156,8 @@ export function Hero({ view }: { view: StorefrontView }) {
         className={`${CONTAINER} grid items-center gap-14 pb-20 pt-14 @md:pb-28 @md:pt-20 @lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] @lg:gap-12 @lg:pt-24`}
       >
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-onyx-ink/10 bg-onyx-ink/[0.03] py-1 pl-2 pr-3.5 text-[13px] text-onyx-soft">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-onyx-accent onyx-dot-glow"
-              aria-hidden="true"
-            />
+          <p className="onyx-mono text-[12px] uppercase tracking-[0.16em] text-[rgb(var(--o-accent))]">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-[1px] bg-onyx-accent align-middle" />
             {hero.eyebrow}
           </p>
           <h1
@@ -211,79 +208,65 @@ function specRows(c: ChallengeView): [string, string][] {
   return rows.filter((r): r is [string, string] => r[1] !== undefined);
 }
 
-function PhaseTrack({ challenge }: { challenge: ChallengeView }) {
-  return (
-    <ol className="flex flex-wrap items-center gap-1.5" aria-label="Evaluation path">
-      {challenge.phases.map((p, i) => (
-        <li key={p.label} className="flex items-center gap-1.5">
-          {i > 0 && <span aria-hidden="true" className="h-px w-3 bg-onyx-ink/15" />}
-          <span
-            className={`onyx-mono rounded-full border px-2.5 py-1 text-[12px] uppercase tracking-[0.08em] ${
-              p.funded
-                ? "border-onyx-accent/40 bg-onyx-accent/10 text-onyx-accent"
-                : "border-onyx-ink/10 text-onyx-soft"
-            }`}
-          >
-            {p.label}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 function SpecCard({ challenge }: { challenge: ChallengeView }) {
   const host = useHost();
   const rows = specRows(challenge);
   return (
     <div className="relative mx-auto w-full max-w-[440px] @lg:mx-0 @lg:justify-self-end">
       <div
-        aria-hidden="true"
-        className="absolute -inset-8 -z-10 rounded-[40px] bg-onyx-accent/[0.07] blur-3xl"
-      />
-      <div className="onyx-beam onyx-panel rounded-[22px] border border-onyx-ink/10 bg-onyx-surface/90 p-6 shadow-[var(--o-shadow)] backdrop-blur-xl @md:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className={`onyx-mono text-[12px] uppercase tracking-[0.14em] ${FAINT}`}>
-              {challenge.group}
-            </p>
-            <p className="onyx-num mt-2 text-[40px] font-semibold leading-none tracking-[-0.04em]">
-              {money(challenge.size, challenge.currency)}
-            </p>
-            <p className={`mt-2 text-[14px] ${MUTED}`}>{challenge.name}</p>
+        className="onyx-terminal p-[18px] text-[13px] leading-[1.75] @md:p-5"
+        aria-label={`${challenge.name} desk view`}
+      >
+        <div className="onyx-term-cmd mb-3 flex flex-wrap items-center gap-2 pb-2.5">
+          <span className="onyx-term-hot rounded-[2px] px-1.5 py-0.5 text-[12px] font-bold">
+            GO
+          </span>
+          <span className="text-[#9a7b2d]">
+            PROPTRADE NYC — {challenge.group.toUpperCase()} DESK
+          </span>
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between gap-3">
+            <span className="text-[#f2f2f2]">ACCOUNT</span>
+            <span className="onyx-num">{money(challenge.size, challenge.currency)}</span>
           </div>
           {challenge.profitSplit !== undefined && (
-            <div className="text-right">
-              <p className="onyx-num text-[28px] font-semibold leading-none tracking-[-0.03em] text-onyx-accent">
-                {percent(challenge.profitSplit)}
-              </p>
-              <p className={`mt-1.5 text-[12px] ${FAINT}`}>profit split</p>
+            <div className="flex justify-between gap-3">
+              <span className="text-[#f2f2f2]">PROFIT SPLIT</span>
+              <span className="text-[#3ddc74]">{percent(challenge.profitSplit)}</span>
             </div>
           )}
-        </div>
-        <div className="mt-6">
-          <PhaseTrack challenge={challenge} />
-        </div>
-        {rows.length > 0 && (
-          <dl className="mt-6 divide-y divide-onyx-ink/[0.06] border-y border-onyx-ink/[0.06]">
-            {rows.map(([label, value]) => (
-              <div key={label} className="flex items-center justify-between py-3 text-[14px]">
-                <dt className={MUTED}>{label}</dt>
-                <dd className="onyx-num font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <div>
-            <p className="onyx-num text-[22px] font-semibold tracking-[-0.02em]">
+          {rows.map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-3">
+              <span className="text-[#f2f2f2] uppercase">{label}</span>
+              <span className="onyx-num text-[#f2f2f2]">{value}</span>
+            </div>
+          ))}
+          <div className="flex justify-between gap-3 pt-1">
+            <span className="text-[#9a7b2d]">EVALUATION FEE</span>
+            <span className="onyx-num text-[#f2f2f2]">
               {money(challenge.price, challenge.currency)}
-            </p>
-            <p className={`text-[12px] ${FAINT}`}>Evaluation fee</p>
+            </span>
+          </div>
+        </div>
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[#333] pt-3">
+          <div className="flex flex-wrap gap-2">
+            {challenge.phases.map((p) => (
+              <span
+                key={p.label}
+                className={`rounded-[3px] border px-2 py-0.5 text-[11px] uppercase tracking-[0.06em] ${
+                  p.funded
+                    ? "onyx-term-hot border-transparent"
+                    : "border-[#555] text-[#ddd]"
+                }`}
+              >
+                {p.label}
+              </span>
+            ))}
           </div>
           <SfLink
             href={host.registerHref(challenge.id)}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-onyx-primary px-4 text-[14px] font-medium text-onyx-onprimary transition-colors hover:bg-onyx-primaryhover"
+            className="inline-flex h-9 items-center gap-2 rounded-[3px] bg-onyx-primary px-3.5 text-[13px] font-semibold text-onyx-onprimary transition-colors hover:bg-onyx-primaryhover"
           >
             Start
             <Arrow />

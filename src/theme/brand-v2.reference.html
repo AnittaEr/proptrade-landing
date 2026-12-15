@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morgan Stanley + Bloomberg + some fun — v2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9ebee;color:#111418;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}.sub{color:#59636e;line-height:1.55;margin:0 0 28px;max-width:780px}
+.site{background:#fff;border:1px solid #d8dde3;overflow:hidden}
+.topbar{background:#002952;color:#fff;padding:10px 28px;font:12px ui-monospace,Menlo,monospace;letter-spacing:.04em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar b{color:#ffb000}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid #e3e7ec}
+.mark{font-weight:750;letter-spacing:.08em;color:#002952}.mark span{color:#e08a00}
+.links{font-size:14px;color:#3d4752}.links span{margin-left:22px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:56px 28px 48px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.eyebrow{font:12px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8a5a00;text-transform:uppercase;margin-bottom:18px}
+.hero h2{font-size:52px;line-height:1.04;letter-spacing:-.035em;font-weight:650;color:#0b1620;margin:0 0 18px}
+.hero p{font-size:18px;line-height:1.6;color:#46525e;margin:0 0 28px;max-width:520px}
+.cta{display:inline-block;background:#002952;color:#fff;text-decoration:none;font-weight:650;padding:14px 22px;border-radius:3px}
+.cta2{display:inline-block;color:#002952;text-decoration:none;font-weight:650;padding:14px 18px}
+.fine{margin-top:24px;font-size:13px;color:#7a8591;line-height:1.6}
+/* Bloomberg panel: the fun lives here, contained */
+.term{background:#050505;color:#ffb000;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:6px;padding:18px 18px 14px;box-shadow:0 18px 44px rgba(0,20,40,.22);font-size:13px;line-height:1.75}
+.term .cmd{color:#fff;border-bottom:1px solid #333;padding-bottom:10px;margin-bottom:12px}
+.term .cmd b{background:#ffb000;color:#000;padding:1px 7px;border-radius:2px}
+.term .row{display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.term .dim{color:#9a7b2d}.term .w{color:#f2f2f2}.term .g{color:#3ddc74}.term .r{color:#ff5c5c}
+.term .keys{margin-top:14px;border-top:1px solid #333;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.key{border:1px solid #555;color:#ddd;padding:3px 9px;border-radius:3px;font-size:11px}.key.hot{background:#ffb000;color:#000;border-color:#ffb000;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e3e7ec}
+@media(max-width:860px){.strip{grid-template-columns:1fr}}
+.cell{padding:26px 28px;border-right:1px solid #e3e7ec}.cell:last-child{border-right:0}
+.cell h3{margin:0 0 8px;font-size:16px;color:#002952}.cell p{margin:0;color:#59636e;line-height:1.6;font-size:14px}
+.cell .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#8a5a00;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #d8dde3;padding:26px 28px}.card h3{margin:0 0 6px;font-size:19px}.card>p{color:#59636e;line-height:1.6;margin:0 0 18px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw div{flex:1;min-width:96px}.sw i{display:block;height:44px;border:1px solid rgba(0,0,0,.1)}.sw small{display:block;margin-top:7px;color:#59636e;font-size:11px;line-height:1.5}
+ul{margin:0;padding-left:18px;line-height:1.75;color:#3d4752;font-size:14px}
+.ratio{display:flex;height:14px;overflow:hidden;border-radius:3px;margin:4px 0 10px}
+footer{color:#7a8591;font-size:12px;line-height:1.6;margin-top:22px}
+</style></head><body><div class="wrap">
+<h1>Morgan Stanley + Bloomberg + some fun</h1>
+<p class="sub">V2, in the direction you picked. Morgan Stanley is the structure — white, deep navy, plain grotesque type, lots of air. Bloomberg is the energy, but contained in one black terminal panel. The fun is terminal in-jokes, never casino graphics. Placeholder name only; nothing here is chosen pricing or claims.</p>
+
+<section class="site">
+  <div class="topbar"><span>ES <b>illustrative</b> · NQ · CL · GC</span><span>NEW YORK — FUTURES DESK</span></div>
+  <nav><div class="mark">MANHATTAN<span>■</span>FUNDED</div><div class="links"><span>Evaluation</span><span>Rules</span><span>Payouts</span><span>Sign in</span></div></nav>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Futures evaluation</div>
+      <h2>A serious firm.<br>Plain rules.<br>Paid on schedule.</h2>
+      <p>Trade futures on a funded account. The evaluation, the drawdown, and exactly what a payout requires are published in full — before you pay, not buried in an FAQ.</p>
+      <a class="cta" href="#">Start an evaluation</a><a class="cta2" href="#">Read the rules →</a>
+      <div class="fine">Stable pricing. Named people. A payout record you can check.</div>
+    </div>
+    <div class="term" aria-label="Illustrative terminal panel">
+      <div class="cmd">MF &lt;GO&gt; &nbsp;<span class="dim">MANHATTAN FUNDED — DESK VIEW</span></div>
+      <div class="row"><span class="w">ACCOUNT</span><span>50K EVALUATION</span></div>
+      <div class="row"><span class="w">PROFIT TARGET</span><span class="g">ON TRACK</span></div>
+      <div class="row"><span class="w">MAX DRAWDOWN</span><span class="w">PUBLISHED, FIXED</span></div>
+      <div class="row"><span class="w">CONSISTENCY RULE</span><span class="g">NONE HIDDEN</span></div>
+      <div class="row"><span class="w">PAYOUT</span><span class="w">SCHEDULED, IN WRITING</span></div>
+      <div class="row"><span class="dim">ES / NQ / CL / GC — figures illustrative</span><span class="r">■</span></div>
+      <div class="keys"><span class="key hot">F1 RULES</span><span class="key">F2 PAYOUTS</span><span class="key">F3 PLATFORMS</span><span class="key">F4 SUPPORT</span></div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="cell"><div class="mono">01 — EVALUATION</div><h3>One clear target</h3><p>No moving goalposts. The number you need and the loss you can take, on the pricing page.</p></div>
+    <div class="cell"><div class="mono">02 — RULES</div><h3>Written like a contract</h3><p>News, copy trading, consistency — stated plainly, versioned, and snapshotted at purchase.</p></div>
+    <div class="cell"><div class="mono">03 — PAYOUTS</div><h3>Real dollars, on a date</h3><p>Not monopoly money. Amount, split, and timing in writing before you start.</p></div>
+  </div>
+</section>
+
+<div class="grid">
+  <section class="card"><h3>The mix, in proportions</h3>
+    <div class="ratio"><div style="flex:70;background:#fff;border:1px solid #ddd"></div><div style="flex:20;background:#002952"></div><div style="flex:7;background:#050505"></div><div style="flex:3;background:#ffb000"></div></div>
+    <p>Roughly 70% white, 20% Morgan Stanley navy, 7% terminal black, 3% Bloomberg amber. If amber ever exceeds the black, it stops being Bloomberg and starts being a casino.</p>
+    <div class="sw">
+      <div><i style="background:#002952"></i><small>Deep navy<br>#002952 — structure</small></div>
+      <div><i style="background:#050505"></i><small>Terminal black<br>#050505 — data only</small></div>
+      <div><i style="background:#ffb000"></i><small>Bloomberg amber<br>#FFB000 — accent only</small></div>
+      <div><i style="background:#fff"></i><small>White<br>#FFFFFF — the page</small></div>
+    </div>
+  </section>
+  <section class="card"><h3>Where the fun is allowed</h3><p>Fun = insider fluency, in three places only:</p>
+    <ul>
+      <li><b>Terminal panel</b> — &lt;GO&gt; command line, F-key labels, amber mono. Traders get it instantly.</li>
+      <li><b>Microcopy</b> — one dry line per page (“Not monopoly money”), never in the rules themselves.</li>
+      <li><b>Merch / social</b> — the amber square and F-keys carry the personality there.</li>
+    </ul>
+    <p style="margin-top:14px">Never on pricing, rules, or payout pages. Those stay Morgan Stanley-plain — that contrast <i>is</i> the brand: a firm that can joke because the money part is boring.</p>
+  </section>
+</div>
+<footer>Mock for direction only — Manhattan Funded is a placeholder, not a chosen name; pricing, rules, and payout claims are illustrative. Type: grotesque sans for everything human, monospace only for data.</footer>
+</div></body></html>

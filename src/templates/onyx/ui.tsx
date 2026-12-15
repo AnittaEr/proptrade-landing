@@ -9,9 +9,9 @@ export const FAINT = "text-onyx-faint";
 export const ACCENT = "text-onyx-accent";
 
 export const BTN_PRIMARY =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-onyx-primary px-5 text-[15px] font-medium text-onyx-onprimary transition-[background-color,transform] duration-200 hover:bg-onyx-primaryhover active:scale-[0.98]";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-[3px] bg-onyx-primary px-5 text-[15px] font-semibold text-onyx-onprimary transition-[background-color,transform] duration-200 hover:bg-onyx-primaryhover active:scale-[0.98]";
 export const BTN_SECONDARY =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-onyx-ink/10 bg-onyx-ink/[0.03] px-5 text-[15px] font-medium text-onyx-fg transition-colors duration-200 hover:border-onyx-ink/20 hover:bg-onyx-ink/[0.07]";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-[3px] border border-onyx-ink/15 bg-transparent px-5 text-[15px] font-semibold text-onyx-primary transition-colors duration-200 hover:bg-onyx-ink/[0.04]";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className={`onyx-mono text-[12px] uppercase tracking-[0.14em] ${MUTED}`}>{children}</p>;
