@@ -7,7 +7,7 @@ import {
   type StorefrontView,
 } from "../src";
 import "../src/styles.css";
-import { FIRM, LINKS, PRODUCTS, STOREFRONT } from "./config";
+import { DEMO_MODE, FIRM, LINKS, PRODUCTS, STOREFRONT } from "./config";
 
 /** Page names its template on <html data-template="…">. */
 const templateId = document.documentElement.dataset.template ?? "onyx-light";
@@ -43,6 +43,10 @@ function titlePageAfterFirm() {
   document
     .querySelector('meta[name="description"]')
     ?.setAttribute("content", view.content.hero.description);
+}
+
+if (DEMO_MODE) {
+  console.warn("DEMO_MODE is on — set DEMO_MODE = false in site/config.ts for the live storefront.");
 }
 
 const app = document.getElementById("app");
