@@ -36,7 +36,7 @@ export function SectionHeading({
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2
         id={id}
-        className="mt-4 text-balance text-[clamp(2rem,4.6cqi,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+        className="onyx-display mt-4 text-balance text-[clamp(2rem,4.6cqi,3.25rem)] font-semibold leading-[1.05]"
       >
         {title}
       </h2>
@@ -45,32 +45,40 @@ export function SectionHeading({
   );
 }
 
-/** Logo when the firm has one, otherwise its name as a wordmark. */
+/** Split PropTradeNYC so NYC reads as the teal desk signal. */
+function BrandWordmark({ name, className }: { name: string; className?: string }) {
+  const nyc = name.endsWith("NYC");
+  const base = nyc ? name.slice(0, -3) : name;
+  return (
+    <span className={`onyx-brand min-w-0 truncate ${className ?? "text-[17px]"}`}>
+      {base}
+      {nyc && <span className="onyx-brand-nyc">NYC</span>}
+    </span>
+  );
+}
+
 /**
  * The firm's logo. Onyx and Onyx Light share this component, so when the firm
  * has separate logos for dark and light backgrounds both are rendered and the
- * palette's CSS shows the right one.
+ * palette's CSS shows the right one. PropTradeNYC always pairs the mark with
+ * the Syne wordmark so the brand reads as itself, not a generic template.
  */
 export function Brand({ brand, showName = false }: { brand: BrandView; showName?: boolean }) {
   const onDark = brand.logoUrl;
   const onLight = brand.logoUrlLight ?? brand.logoUrl;
   if (!onDark || !onLight) {
-    return (
-      <span className="block min-w-0 truncate text-[17px] font-semibold tracking-[-0.02em]">
-        {brand.name}
-      </span>
-    );
+    return <BrandWordmark name={brand.name} />;
   }
   const img = (src: string, cls: string) => (
     <img
       src={src}
-      alt={showName ? "" : brand.name}
+      alt=""
       style={{ height: brand.logoHeight }}
       className={`w-auto max-w-[180px] object-contain ${cls}`}
     />
   );
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex min-w-0 items-center gap-2.5" aria-label={brand.name}>
       {onDark === onLight ? (
         img(onDark, "")
       ) : (
@@ -79,10 +87,8 @@ export function Brand({ brand, showName = false }: { brand: BrandView; showName?
           {img(onLight, "onyx-logo-light")}
         </>
       )}
-      {showName && (
-        <span className="block min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em]">
-          {brand.name}
-        </span>
+      {(showName || brand.name.includes("NYC")) && (
+        <BrandWordmark name={brand.name} className="text-[16px]" />
       )}
     </span>
   );

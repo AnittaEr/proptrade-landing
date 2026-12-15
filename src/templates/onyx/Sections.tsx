@@ -180,7 +180,7 @@ export function About({ heading, body }: { heading: string; body: string }) {
       <div
         className={`${CONTAINER} grid gap-8 @lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @lg:gap-16`}
       >
-        <h2 className="text-balance text-[clamp(1.8rem,3.8cqi,2.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+        <h2 className="onyx-display text-balance text-[clamp(1.8rem,3.8cqi,2.6rem)] font-semibold leading-[1.1]">
           {heading || "About us"}
         </h2>
         {body && (
@@ -254,7 +254,7 @@ export function FinalCta({ view }: { view: StorefrontView }) {
         <Reveal className="onyx-cta-bg relative overflow-hidden rounded-[28px] border border-onyx-ink/[0.08] px-6 py-16 text-center @md:px-12 @md:py-24">
           <h2
             id={id}
-            className="mx-auto max-w-[44rem] text-balance text-[clamp(2.1rem,5.4cqi,3.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+            className="onyx-display mx-auto max-w-[44rem] text-balance text-[clamp(2.1rem,5.4cqi,3.6rem)] font-semibold leading-[1.02]"
           >
             Ready when you are.
           </h2>

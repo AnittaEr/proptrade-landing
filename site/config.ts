@@ -19,10 +19,8 @@ export const FIRM: PublicFirm = {
   name: "PropTradeNYC",
   slug: "proptradenyc",
   branding: {
-    // Put a logo in /public and point to it. Without one, the firm name is shown.
-    // logoUrl: "/logo.svg",
-    // logoUrlDark: "/logo-white.svg",
-    // logoUrlLight: "/logo-dark.svg",
+    logoUrl: "/logo.svg",
+    logoUrlLight: "/logo.svg",
     logoHeight: 28,
     socialLinks: {
       website: "https://proptradenyc.com",
@@ -133,10 +131,10 @@ export const STOREFRONT: StorefrontConfig = {
   sections: { stats: true, howItWorks: true, rules: true, faq: true, testimonials: true },
   content: {
     hero: {
-      eyebrow: "NYC-funded trader accounts",
-      title: "Trade PropTradeNYC capital. Keep up to 90%.",
+      eyebrow: "NYC prop desk",
+      title: "Trade NYC capital. Keep up to 90%.",
       description:
-        "Clear evaluations, published risk rules, and funded accounts from $10K to $200K — built for traders who want a straight path from challenge to payout.",
+        "Clear evaluations, published risk rules, and funded accounts from $10K to $200K.",
       primaryCta: "View challenges",
       secondaryCta: "Sign in",
     },
