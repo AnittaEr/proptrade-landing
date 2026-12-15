@@ -8,7 +8,7 @@ Edit brand, challenges, FAQ, and links in [`site/config.ts`](site/config.ts).
 
 ```bash
 git clone https://github.com/AnittaEr/proptrade-landing.git
-cd proptradenyc-landing
+cd proptrade-landing
 npm install
 npm run dev
 ```
