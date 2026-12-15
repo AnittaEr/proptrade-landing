@@ -29,6 +29,7 @@ Open [http://localhost:5173/](http://localhost:5173/).
 
 ## Notes
 
-- `DEMO_MODE` in `site/config.ts` is `false` (live navigation).
+- `DEMO_MODE` in `site/config.ts` is `false` (live navigation; no demo chrome).
 - Template id is fixed to `onyx-light` via `STOREFRONT.templateId` and `<html data-template="onyx-light">`.
-- Based on the open-source [PropSim prop firm landing page templates](https://github.com/PropSim-Enterprise/prop-firm-landing-page-templates) (MIT).
+- Brand, pricing, FAQ, and CTAs live in [`site/config.ts`](site/config.ts). Meta/canonical URLs use `https://proptradenyc.com/`.
+- Derived from the open-source MIT prop-firm landing page templates; storefront credit removed from the footer.

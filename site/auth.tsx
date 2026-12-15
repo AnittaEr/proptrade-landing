@@ -119,10 +119,13 @@ function AuthForm() {
 
 const COPY: Record<AuthPage, { title: string; subtitle: string }> = {
   signup: {
-    title: "Create your account",
-    subtitle: "Start your challenge in a couple of minutes.",
+    title: "Create your PropTradeNYC account",
+    subtitle: "Choose a challenge size and begin your evaluation.",
   },
-  signin: { title: "Welcome back", subtitle: "Sign in to your trader dashboard." },
+  signin: {
+    title: "Welcome back",
+    subtitle: "Sign in to manage your challenges and funded accounts.",
+  },
 };
 
 function Switch() {
