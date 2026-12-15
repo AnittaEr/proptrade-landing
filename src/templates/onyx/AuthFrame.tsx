@@ -15,7 +15,7 @@ export function OnyxAuthFrame({ brand, title, subtitle, footer, children }: Auth
           <Brand brand={brand} />
         </div>
         <div className="onyx-panel mt-8 rounded-[22px] border border-onyx-ink/10 bg-onyx-surface/90 p-6 shadow-[var(--o-shadow)] backdrop-blur-xl @sm:p-8">
-          <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.03em]">{title}</h1>
+          <h1 className="onyx-display text-[24px] font-semibold leading-tight">{title}</h1>
           {subtitle && <p className={`mt-1.5 text-[15px] ${MUTED}`}>{subtitle}</p>}
           <div className="mt-7">{children}</div>
         </div>

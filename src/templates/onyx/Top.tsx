@@ -1,17 +1,15 @@
 import { useId } from "react";
-import { flagshipOf } from "../../core/catalog";
-import { compactMoney, money, percent } from "../../core/format";
 import { MobileMenu, type MobileMenuStyle } from "../../core/menu";
 import { SfLink, useHost, useScrolled, useScrollToSection } from "../../core/runtime";
-import type { ChallengeView, StorefrontView } from "../../core/types";
-import { ACCENT, Arrow, Brand, BTN_PRIMARY, BTN_SECONDARY, CONTAINER, FAINT, MUTED } from "./ui";
+import type { StorefrontView } from "../../core/types";
+import { Arrow, Brand, BTN_PRIMARY, BTN_SECONDARY, CONTAINER, MUTED } from "./ui";
 
 /* ── Announcement + nav ──────────────────────────────────────────────── */
 
 export function Announcement({ text }: { text: string }) {
   return (
     <div className="border-b border-onyx-ink/[0.06] bg-onyx-surface px-5 py-2.5 text-center text-[13px] text-onyx-soft">
-      <span className={`mr-2 ${ACCENT}`} aria-hidden="true">
+      <span className="mr-2 text-onyx-accent" aria-hidden="true">
         ●
       </span>
       {text}
@@ -117,179 +115,92 @@ function SecondaryCta({ label }: { label: string }) {
   );
 }
 
-function heroFacts(view: StorefrontView): string[] {
-  const c = view.challenges;
-  if (!c.length) return [];
-  const sizes = c.map((x) => x.size);
-  const prices = c.map((x) => x.price);
-  const currency = c[0]?.currency ?? "USD";
-  const facts = [
-    `Accounts ${compactMoney(Math.min(...sizes), currency)} – ${compactMoney(Math.max(...sizes), currency)}`,
-  ];
-  facts.push(`From ${money(Math.min(...prices), currency)}`);
-  const phases = new Set(c.map((x) => x.phases.filter((p) => !p.funded).length));
-  if (phases.size === 1) {
-    const n = [...phases][0] ?? 1;
-    facts.push(n === 1 ? "One-phase evaluation" : `${n}-phase evaluation`);
-  }
-  return facts;
+function HeroBrand({ name }: { name: string }) {
+  const nyc = name.endsWith("NYC");
+  const base = nyc ? name.slice(0, -3) : name;
+  return (
+    <p className="onyx-brand text-[clamp(2.75rem,9cqi,5.75rem)] leading-[0.92]">
+      {base}
+      {nyc && <span className="onyx-brand-nyc">NYC</span>}
+    </p>
+  );
 }
 
+/**
+ * Brand-first hero: PropTradeNYC dominates the first viewport.
+ * Full-bleed atmosphere, one headline, one line of support, one CTA group.
+ * No challenge cards, fact strips, or eyebrow pills in the first composition.
+ */
 export function Hero({ view }: { view: StorefrontView }) {
   const scrollTo = useScrollToSection();
   const { hero } = view.content;
-  const flagship = flagshipOf(view.challenges);
-  const facts = heroFacts(view);
   const titleId = useId();
   return (
     <section
       data-sf-section="top"
       aria-labelledby={titleId}
-      className="relative isolate overflow-hidden"
+      className="relative isolate min-h-[min(92svh,56rem)] overflow-hidden"
     >
       <div aria-hidden="true" className="onyx-hero-bg pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
-        className="onyx-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]"
+        className="onyx-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-full min-h-[720px]"
       />
       <div
-        className={`${CONTAINER} grid items-center gap-14 pb-20 pt-14 @md:pb-28 @md:pt-20 @lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] @lg:gap-12 @lg:pt-24`}
+        aria-hidden="true"
+        className="onyx-ticker pointer-events-none absolute inset-x-0 top-[30%] -z-10 h-28"
+      />
+      <div
+        aria-hidden="true"
+        className="onyx-skyline absolute inset-x-0 bottom-0 -z-10 h-[38%] min-h-[160px]"
       >
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-onyx-ink/10 bg-onyx-ink/[0.03] py-1 pl-2 pr-3.5 text-[13px] text-onyx-soft">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-onyx-accent onyx-dot-glow"
-              aria-hidden="true"
-            />
-            {hero.eyebrow}
-          </p>
+        <svg
+          viewBox="0 0 1440 200"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="onyxSkyFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgb(10 22 40)" stopOpacity="0" />
+              <stop offset="100%" stopColor="rgb(10 22 40)" stopOpacity="0.16" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="200" fill="url(#onyxSkyFade)" />
+          <path
+            fill="rgb(10 22 40)"
+            fillOpacity="0.13"
+            d="M0 200V130h36V92h22V124h30V58h44V98h26V42h18V82h34V70h48V126h24V50h28V100h20V78h42V122h26V64h36V108h22V102h32V128h38V84h26V134h20V112h28V96h34V140h22V76h20V136h40V94h28V146h24V82h34V140h26V108h22V150h36V90h24V142h44V118h28V148h34V100h30V132h40V88h26V144h36V110h24V136h42V96h28V150h32V120h30V140h38V144h44V102h37V111h17V200H0z"
+          />
+        </svg>
+      </div>
+      <div
+        className={`${CONTAINER} relative z-0 flex min-h-[min(84svh,50rem)] flex-col justify-center pb-28 pt-10 @md:pb-36 @md:pt-14`}
+      >
+        <div className="max-w-[48rem]">
+          <div className="onyx-hero-rise">
+            <HeroBrand name={view.firm.name} />
+            <div className="onyx-brand-rule mt-5" aria-hidden="true" />
+          </div>
           <h1
             id={titleId}
-            className="mt-7 text-balance text-[clamp(2.6rem,7.4cqi,5rem)] font-semibold leading-[1.0] tracking-[-0.045em]"
+            className="onyx-display onyx-hero-rise onyx-hero-rise-delay mt-8 text-balance text-[clamp(1.65rem,4.2cqi,2.65rem)] font-semibold leading-[1.12] text-onyx-strong"
           >
             {hero.title}
           </h1>
           <p
-            className={`mt-6 max-w-[36rem] text-pretty text-[17px] leading-[1.65] @md:text-[18px] ${MUTED}`}
+            className={`onyx-hero-rise onyx-hero-rise-delay-2 mt-5 max-w-[34rem] text-pretty text-[17px] leading-[1.65] @md:text-[18px] ${MUTED}`}
           >
             {hero.description}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="onyx-hero-rise onyx-hero-rise-delay-2 mt-9 flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => scrollTo("challenges")} className={BTN_PRIMARY}>
               {hero.primaryCta}
               <Arrow />
             </button>
             <SecondaryCta label={hero.secondaryCta} />
           </div>
-          {facts.length > 0 && (
-            <ul
-              className={`onyx-mono mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.1em] ${FAINT}`}
-            >
-              {facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          )}
         </div>
-        {flagship && <SpecCard challenge={flagship} />}
       </div>
     </section>
-  );
-}
-
-/* ── The hero's spec card: the firm's own flagship account, real numbers ─ */
-
-function specRows(c: ChallengeView): [string, string][] {
-  const first = c.phases[0];
-  const rows: [string, string | undefined][] = [
-    ["Profit target", first?.target === undefined ? undefined : percent(first.target)],
-    ["Daily loss limit", first?.dailyLoss === undefined ? undefined : percent(first.dailyLoss)],
-    ["Maximum loss", first?.maxLoss === undefined ? undefined : percent(first.maxLoss)],
-    ["Minimum days", first?.minDays ? String(first.minDays) : undefined],
-    ["Leverage", first?.leverage ? `1:${first.leverage}` : undefined],
-  ];
-  return rows.filter((r): r is [string, string] => r[1] !== undefined);
-}
-
-function PhaseTrack({ challenge }: { challenge: ChallengeView }) {
-  return (
-    <ol className="flex flex-wrap items-center gap-1.5" aria-label="Evaluation path">
-      {challenge.phases.map((p, i) => (
-        <li key={p.label} className="flex items-center gap-1.5">
-          {i > 0 && <span aria-hidden="true" className="h-px w-3 bg-onyx-ink/15" />}
-          <span
-            className={`onyx-mono rounded-full border px-2.5 py-1 text-[12px] uppercase tracking-[0.08em] ${
-              p.funded
-                ? "border-onyx-accent/40 bg-onyx-accent/10 text-onyx-accent"
-                : "border-onyx-ink/10 text-onyx-soft"
-            }`}
-          >
-            {p.label}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function SpecCard({ challenge }: { challenge: ChallengeView }) {
-  const host = useHost();
-  const rows = specRows(challenge);
-  return (
-    <div className="relative mx-auto w-full max-w-[440px] @lg:mx-0 @lg:justify-self-end">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-8 -z-10 rounded-[40px] bg-onyx-accent/[0.07] blur-3xl"
-      />
-      <div className="onyx-beam onyx-panel rounded-[22px] border border-onyx-ink/10 bg-onyx-surface/90 p-6 shadow-[var(--o-shadow)] backdrop-blur-xl @md:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className={`onyx-mono text-[12px] uppercase tracking-[0.14em] ${FAINT}`}>
-              {challenge.group}
-            </p>
-            <p className="onyx-num mt-2 text-[40px] font-semibold leading-none tracking-[-0.04em]">
-              {money(challenge.size, challenge.currency)}
-            </p>
-            <p className={`mt-2 text-[14px] ${MUTED}`}>{challenge.name}</p>
-          </div>
-          {challenge.profitSplit !== undefined && (
-            <div className="text-right">
-              <p className="onyx-num text-[28px] font-semibold leading-none tracking-[-0.03em] text-onyx-accent">
-                {percent(challenge.profitSplit)}
-              </p>
-              <p className={`mt-1.5 text-[12px] ${FAINT}`}>profit split</p>
-            </div>
-          )}
-        </div>
-        <div className="mt-6">
-          <PhaseTrack challenge={challenge} />
-        </div>
-        {rows.length > 0 && (
-          <dl className="mt-6 divide-y divide-onyx-ink/[0.06] border-y border-onyx-ink/[0.06]">
-            {rows.map(([label, value]) => (
-              <div key={label} className="flex items-center justify-between py-3 text-[14px]">
-                <dt className={MUTED}>{label}</dt>
-                <dd className="onyx-num font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <div>
-            <p className="onyx-num text-[22px] font-semibold tracking-[-0.02em]">
-              {money(challenge.price, challenge.currency)}
-            </p>
-            <p className={`text-[12px] ${FAINT}`}>Evaluation fee</p>
-          </div>
-          <SfLink
-            href={host.registerHref(challenge.id)}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-onyx-primary px-4 text-[14px] font-medium text-onyx-onprimary transition-colors hover:bg-onyx-primaryhover"
-          >
-            Start
-            <Arrow />
-          </SfLink>
-        </div>
-      </div>
-    </div>
   );
 }

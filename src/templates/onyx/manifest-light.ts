@@ -1,14 +1,14 @@
 import type { TemplateManifest } from "../../core/types";
 
-/** Onyx's structure in a light palette: same components, `.sf-onyx-light` tokens. */
+/** Onyx's structure in PropTradeNYC's Hudson Steel light palette. */
 export const onyxLightManifest: TemplateManifest = {
   id: "onyx-light",
   name: "Onyx Light",
   description:
-    "Onyx on white. The same precise layout, tight headlines and phase-by-phase rules table, in near-black ink on bright paper with a deep emerald accent.",
+    "Onyx Light for PropTradeNYC: cool steel paper, midnight navy ink, Hudson teal accent, Syne brand type — NYC prop-desk feel.",
   tags: ["light", "minimal", "data-led"],
   tone: "light",
-  swatch: ["#fcfcfd", "#0b0c0e", "#047857"],
-  formAccent: "#0b0c0e",
+  swatch: ["#ecf0f5", "#0a1628", "#0891b2"],
+  formAccent: "#0a1628",
   sections: ["stats", "howItWorks", "rules", "faq", "testimonials"],
 };
