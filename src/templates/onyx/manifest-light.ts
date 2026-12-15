@@ -1,14 +1,14 @@
 import type { TemplateManifest } from "../../core/types";
 
-/** Onyx's structure in a light palette: same components, `.sf-onyx-light` tokens. */
+/** Onyx Light mapped to PropTradeNYC brand-v2 (navy + amber desk). */
 export const onyxLightManifest: TemplateManifest = {
   id: "onyx-light",
   name: "Onyx Light",
   description:
-    "Onyx on white. The same precise layout, tight headlines and phase-by-phase rules table, in near-black ink on bright paper with a deep emerald accent.",
+    "Morgan Stanley structure on white paper with deep navy CTAs; Bloomberg amber only in data/terminal accents.",
   tags: ["light", "minimal", "data-led"],
   tone: "light",
-  swatch: ["#fcfcfd", "#0b0c0e", "#047857"],
-  formAccent: "#0b0c0e",
+  swatch: ["#e9ebee", "#002952", "#ffb000"],
+  formAccent: "#002952",
   sections: ["stats", "howItWorks", "rules", "faq", "testimonials"],
 };

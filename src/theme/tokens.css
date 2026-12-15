@@ -1,0 +1,66 @@
+/*
+ * PropTradeNYC shared brand tokens — “Morgan Stanley + Bloomberg” (brand-v2).
+ *
+ * Mix (by surface area): ~70% white · ~20% deep navy · ~7% terminal black · ~3% amber.
+ * Amber must stay scarce — if it outweighs black, it reads as a casino, not a desk.
+ *
+ * Import this file from landing and (later) dashboard so both stay in sync:
+ *   import "../theme/tokens.css";  // or @prop-firm/theme when extracted
+ *
+ * Prefer these --brand-* names in new UI. Onyx Light maps --o-* onto them below.
+ */
+
+:root,
+.brand-theme {
+  /* Core palette */
+  --brand-navy: #002952;
+  --brand-navy-rgb: 0 41 82;
+  --brand-amber: #ffb000;
+  --brand-amber-rgb: 255 176 0;
+  --brand-amber-ink: #8a5a00;
+  --brand-amber-ink-rgb: 138 90 0;
+  --brand-terminal: #050505;
+  --brand-terminal-rgb: 5 5 5;
+  --brand-white: #ffffff;
+  --brand-white-rgb: 255 255 255;
+  --brand-paper: #e9ebee;
+  --brand-paper-rgb: 233 235 238;
+
+  /* Text */
+  --brand-ink: #0b1620;
+  --brand-ink-rgb: 11 22 32;
+  --brand-body: #111418;
+  --brand-body-rgb: 17 20 24;
+  --brand-muted: #59636e;
+  --brand-muted-rgb: 89 99 110;
+  --brand-soft: #46525e;
+  --brand-soft-rgb: 70 82 94;
+  --brand-faint: #7a8591;
+  --brand-faint-rgb: 122 133 145;
+  --brand-line: #d8dde3;
+  --brand-line-strong: #e3e7ec;
+
+  /* Semantic */
+  --brand-primary: var(--brand-navy);
+  --brand-primary-rgb: var(--brand-navy-rgb);
+  --brand-on-primary: var(--brand-white);
+  --brand-accent: var(--brand-amber);
+  --brand-accent-rgb: var(--brand-amber-rgb);
+  --brand-success: #3ddc74;
+  --brand-danger: #ff5c5c;
+  --brand-bg: var(--brand-paper);
+  --brand-surface: var(--brand-white);
+  --brand-fg: var(--brand-body);
+
+  /* Type */
+  --brand-font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --brand-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shape — firm desk, not SaaS pills */
+  --brand-radius: 3px;
+  --brand-radius-panel: 6px;
+  --brand-shadow: 0 18px 44px rgba(0, 20, 40, 0.22);
+
+  /* Where “fun” is allowed: terminal panel / merch / one dry microcopy line — not pricing or rules */
+}

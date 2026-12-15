@@ -1,4 +1,3 @@
-import "@fontsource-variable/inter/opsz.css";
 import "./onyx.css";
 import type { TemplateModule } from "../../core/types";
 import { OnyxAuthFrame } from "./AuthFrame";

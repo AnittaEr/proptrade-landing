@@ -1,63 +1,64 @@
 /*
- * Onyx and Onyx Light: one set of components, two palettes. Colours are
- * "r g b" variables read by the onyx-* Tailwind colours and by the layered
- * backgrounds below.
+ * Onyx Light for PropTradeNYC — brand-v2 tokens (Morgan Stanley + Bloomberg).
+ * Shared palette lives in src/theme/tokens.css; --o-* maps onto it for Tailwind.
  */
+@import "../../theme/tokens.css";
+
 .sf-onyx,
 .sf-onyx-light {
   --sf-bg: rgb(var(--o-bg));
   --sf-fg: rgb(var(--o-fg));
-  --sf-line: rgb(var(--o-ink) / 0.08);
+  --sf-line: rgb(var(--o-ink) / 0.1);
   --sf-focus: rgb(var(--o-accent));
-  font-family:
-    "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--brand-font-sans);
+  font-feature-settings: normal;
   font-optical-sizing: auto;
 }
 .sf-onyx {
-  --o-bg: 8 9 10;
-  --o-fg: 247 248 248;
+  /* Dark path kept for Auth/legacy; landing uses Light */
+  --o-bg: 5 5 5;
+  --o-fg: 242 242 242;
   --o-ink: 255 255 255;
-  --o-muted: 138 143 152;
-  --o-faint: 98 102 109;
-  --o-soft: 201 204 209;
-  --o-strong: 230 232 234;
-  --o-surface: 14 15 17;
-  --o-primary: 247 248 248;
-  --o-onprimary: 8 9 10;
-  --o-primaryhover: 255 255 255;
-  --o-accent: 110 231 183;
-  --o-nav: rgb(8 9 10 / 0.75);
-  --o-hair: rgb(255 255 255 / 0.06);
-  --o-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9);
-  --o-bloom: 0.11;
+  --o-muted: 154 123 45;
+  --o-faint: 122 133 145;
+  --o-soft: 221 221 221;
+  --o-strong: 255 255 255;
+  --o-surface: 8 10 12;
+  --o-primary: 255 176 0;
+  --o-onprimary: 0 0 0;
+  --o-primaryhover: 255 196 51;
+  --o-accent: 255 176 0;
+  --o-nav: rgb(5 5 5 / 0.85);
+  --o-hair: rgb(255 255 255 / 0.08);
+  --o-shadow: var(--brand-shadow);
+  --o-bloom: 0.08;
   color-scheme: dark;
 }
 .sf-onyx-light {
-  --o-bg: 252 252 253;
-  --o-fg: 11 12 14;
-  --o-ink: 11 12 14;
-  --o-muted: 95 102 114;
-  --o-faint: 139 145 155;
-  --o-soft: 60 65 74;
-  --o-strong: 29 32 37;
-  --o-surface: 255 255 255;
-  --o-primary: 11 12 14;
-  --o-onprimary: 255 255 255;
-  --o-primaryhover: 42 45 51;
-  --o-accent: 4 120 87;
-  --o-nav: rgb(252 252 253 / 0.8);
-  --o-hair: rgb(11 12 14 / 0.07);
-  --o-shadow: 0 30px 70px -35px rgb(11 12 14 / 0.28);
-  --o-bloom: 0.9;
+  --o-bg: var(--brand-paper-rgb);
+  --o-fg: var(--brand-body-rgb);
+  --o-ink: var(--brand-ink-rgb);
+  --o-muted: var(--brand-muted-rgb);
+  --o-faint: var(--brand-faint-rgb);
+  --o-soft: var(--brand-soft-rgb);
+  --o-strong: var(--brand-ink-rgb);
+  --o-surface: var(--brand-white-rgb);
+  --o-primary: var(--brand-navy-rgb);
+  --o-onprimary: var(--brand-white-rgb);
+  --o-primaryhover: 0 55 110;
+  --o-accent: var(--brand-amber-rgb);
+  --o-nav: rgb(255 255 255 / 0.92);
+  --o-hair: rgb(0 41 82 / 0.1);
+  --o-shadow: var(--brand-shadow);
+  --o-bloom: 0.35;
   color-scheme: light;
 }
 .sf-onyx ::selection,
 .sf-onyx-light ::selection {
-  background: rgb(var(--o-accent) / 0.25);
+  background: rgb(var(--o-accent) / 0.28);
 }
 .onyx-mono {
-  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-family: var(--brand-font-mono);
   font-feature-settings: normal;
 }
 .onyx-num {
@@ -74,39 +75,47 @@
   display: none;
 }
 .onyx-dot-glow {
-  box-shadow: 0 0 12px rgb(var(--o-accent) / 0.9);
+  box-shadow: 0 0 10px rgb(var(--o-accent) / 0.55);
 }
 
-/* Top-of-page light: a soft bloom, an accent undertone, a fading grid. */
+/* Quiet paper hero — Morgan Stanley air, not SaaS glow grids */
 .onyx-hero-bg {
   background:
-    radial-gradient(60% 50% at 50% -8%, rgb(255 255 255 / var(--o-bloom)), transparent 70%),
-    radial-gradient(40% 40% at 78% 20%, rgb(var(--o-accent) / 0.08), transparent 70%);
+    linear-gradient(180deg, rgb(var(--o-surface)) 0%, rgb(var(--o-bg)) 100%);
 }
 .onyx-grid {
-  background-image:
-    linear-gradient(to right, rgb(var(--o-ink) / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--o-ink) / 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 75%);
+  background-image: none;
 }
 .onyx-panel {
-  background:
-    linear-gradient(180deg, rgb(var(--o-ink) / 0.035), rgb(var(--o-ink) / 0.012)),
-    rgb(var(--o-surface) / 0.5);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  background: rgb(var(--o-surface));
+  box-shadow: none;
+  border-color: var(--brand-line);
 }
 .onyx-cta-bg {
   background:
-    radial-gradient(50% 80% at 50% 0%, rgb(var(--o-accent) / 0.14), transparent 70%),
-    linear-gradient(180deg, rgb(var(--o-ink) / 0.03), rgb(var(--o-ink) / 0));
+    linear-gradient(180deg, rgb(var(--o-primary) / 0.04), transparent 70%),
+    rgb(var(--o-surface));
 }
 
 /*
- * Border beam: a light that travels around the hero card's edge.
- * Pattern after the "Border Beam" components on 21st.dev / Magic UI.
+ * Bloomberg terminal panel — the only place amber “fun” lives at scale.
  */
+.onyx-terminal {
+  background: var(--brand-terminal);
+  color: var(--brand-amber);
+  font-family: var(--brand-font-mono);
+  border-radius: var(--brand-radius-panel);
+  box-shadow: var(--brand-shadow);
+}
+.onyx-terminal .onyx-term-cmd {
+  color: #fff;
+  border-bottom: 1px solid #333;
+}
+.onyx-terminal .onyx-term-hot {
+  background: var(--brand-amber);
+  color: #000;
+}
+
 @property --onyx-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -126,8 +135,8 @@
     from var(--onyx-angle),
     transparent 0deg,
     transparent 250deg,
-    rgb(var(--o-accent) / 0.75) 300deg,
-    rgb(var(--o-fg) / 0.9) 320deg,
+    rgb(var(--o-accent) / 0.85) 300deg,
+    rgb(var(--o-primary) / 0.7) 320deg,
     transparent 340deg
   );
   -webkit-mask:
@@ -147,4 +156,10 @@
 
 .onyx-faq[open] .onyx-faq-icon {
   transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onyx-beam::before {
+    animation: none;
+  }
 }
